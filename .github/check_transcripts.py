@@ -109,6 +109,16 @@ def sort_key(x):
 
 
 def main():
+    misplaced = sorted(
+        path for ext in (".txt", ".md") for path in glob(f"*{ext}")
+        if os.path.isfile(path) and path != "README.md"
+    )
+    if misplaced:
+        raise AssertionError(
+            "Transcripts must be placed in a comic page folder (e.g. 222/English.txt): "
+            + ", ".join(misplaced)
+        )
+
     folders = sorted(glob("*"), key=sort_key)
     for folder_path in folders:
         if not os.path.isdir(folder_path):
